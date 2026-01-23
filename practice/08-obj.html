@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    // const product = {
+    //   name:'socks',
+    //   price:1090
+    // }
+    // const product = {
+    //   name: 'shirt',
+    //   'delivery-time': '1 day',
+    //   rating:{
+    //     stars: 4.5,
+    //     count: 87
+    //   },
+    //   fun: function fun1(){
+    //     console.log('function inside object');
+    //   }
+    // }
+    // console.log(JSON.stringify(product));
+
+    console.log('hello'.length)
+    console.log('hello'.toUpperCase());
+    console.log('HeLLoooS'.toLowerCase());
+    console.log(typeof(true.toString()))
+
+    const obj1 = {
+      message: 'hi',
+      love: true
+    };
+
+    const obj2 = obj1;
+
+    obj1.message = 'hi not';
+    
+    console.log(obj1);
+    console.log(obj2);
+
+    const obj3 = {
+      message: 'hi not'
+    }
+    console.log(obj2 === obj3)
+    console.log(obj1 === obj2)
+
+
+
+    const obj4 = {
+      message:'good jab'
+    }
+    const { message, price } = obj4
+    console.log(message);
+    console.log(price)
+
+    const obj5 = {
+      message:message,
+      
+    }
+  </script>
+</body>
+</html>

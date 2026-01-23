@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!-- <input type="text" id="number"> -->
+  <script>
+    // const number = Number(prompt('Введите число'));
+    // if (number >= 0){
+    //   console.log('Число позитивное');
+    // }else if (number < 0){
+    //   console.log('Число отрицательное');
+    // } 
+
+    //последняя буква строки
+    // const stroke ='hello';
+    // console.log(stroke.length)
+    // console.log(stroke[stroke.length - 1]);
+
+    //чётное нечётное
+    // const number = 18;
+    // if (number % 2 === 0){
+    //   console.log('Chetnoe')
+    // }else {
+    //   console.log('Nechetnoe')
+    // }
+
+    const word1 = 'cat';
+    const word2 = 'card';
+
+    if (word1[0] === word2[0]){
+      console.log('Первые буквы совпадают');
+    } else {
+      console.log('Первые буквы не совпадают');
+    }
+    
+    // const number = 90;
+    // let str = String(number)
+    // console.log(str[0])
+    // const number = 91;
+    // let str = String(number)
+    // console.log(str[str.length -1])
+
+    const number = 90;
+    let str = String(number)
+    function numberMerge(){
+      let num1 = Number(str[0])
+      let num2 = Number(str[str.length - 1])
+      let merge = num1 + num2
+      console.log(merge)
+    }
+    numberMerge()
+    console.log()
+  </script>
+</body>
+</html>

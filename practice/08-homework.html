@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    // 8a
+    let product1 = {
+      name:'skirt',
+      price: 205,
+      currency: ' euro'
+    };
+    let product2 = {
+      name:'basketball',
+      price: 2095,
+      currency: ' euro'
+    };
+    product1.price = (product1.price + 500)
+    product1['delivery-day'] = '3 days'
+    let {price, currency, name, 'delivery-day':deliveryDay} = product1;
+    console.log(price + currency, name, deliveryDay)
+    // 8b 8c
+    // 8d 
+
+    function comparePrice(product1, product2){
+      if (product1.price > product2.price){
+        return product2;
+      }  else if(product1.price === product2.price){
+        return 'They are the same price'
+      }else if(product1.price < product2.price){
+        return product1
+      }
+    }
+    const cheaper = comparePrice(product1, product2)
+    if(typeof cheaper === 'string'){
+      console.log(cheaper)
+    }else {
+      console.log(`${cheaper.name} is cheaper`)
+    };
+
+
+
+    product1 = {
+      name:'basketball',
+      price: 2095,
+      currency: ' euro'}
+    
+
+    // 8e
+    function isSameProduct(product1, product2){
+      if(JSON.stringify(product1) === JSON.stringify(product2)){
+        return true;
+      } else {
+        return false;
+      }
+    };
+
+    console.log(isSameProduct(product1,product2))
+
+    let greetings = {
+      morning: 'good morning',
+      evening: 'GOod EveNiNG'
+    }
+    function toTitleCase(str) {
+  return str
+    .toLowerCase()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+    let {morning} = greetings;
+    console.log(toTitleCase(morning));
+    console.log(greetings.evening.toLowerCase());
+    console.log(greetings.evening.toLowerCase().repeat(2));
+    
+  </script>
+</body>
+</html>

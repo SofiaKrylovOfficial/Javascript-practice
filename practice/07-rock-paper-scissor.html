@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    button{
+      width: 150px;
+      height: 150px;
+      font-size: 40px;
+    }
+  </style>
+</head>
+<body>
+  <button id="rock">✊</button>
+  <button id="scissors">✌️</button>
+  <button id="paper">🤚</button>
+
+  <script>
+    const rock = document.getElementById('rock');
+    const scissors = document.getElementById('scissors');
+    const paper = document.getElementById('paper');
+
+    function compChoise(){
+    const randomNum = Math.random();
+    let compPick = '';
+
+    if (randomNum >=0 && randomNum <=1/3){
+      compPick = 'rock'
+    } else if (randomNum>=1/3 && randomNum <=2/3){
+      compPick = 'scissors'
+    } else {
+      compPick = 'paper'
+    };
+    return compPick;
+    }
+    function result(compPick, userPick){
+      let result = '';
+
+      if(compPick === userPick){
+        result = 'Tie'
+      }else if(compPick === 'rock'&& userPick === 'scissors'|| compPick === 'scissors'&& userPick === 'paper'||compPick === 'paper'&& userPick === 'rock'){
+        result = 'You win!'
+      }else{
+        result = 'You lose...'
+      }
+
+
+      return result;
+
+    };
+    
+    rock.addEventListener("click", ()=> {
+        let compPick = compChoise()
+        let results = result(compPick, 'rock');
+        alert(`You picked rock. Computer picked ${compPick}. ${results}`)
+    });
+    scissors.addEventListener("click", ()=> {
+        let compPick = compChoise()
+        let results = result(compPick, 'scissors');
+        alert(`You picked scissors. Computer picked ${compPick}. ${results}`)
+    });
+    paper.addEventListener("click", ()=> {
+        let compPick = compChoise()
+        let results = result(compPick, 'paper');
+        alert(`You picked paper. Computer picked ${compPick}. ${results}`)
+    });
+  </script>
+</body>
+</html>

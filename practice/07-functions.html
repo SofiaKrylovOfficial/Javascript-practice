@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    button{
+      width: 150px;
+      height: 150px;
+      font-size: 40px;
+    }
+  </style>
+</head>
+<body>
+  <button id="rock">✊</button>
+  <button id="scissors">✌️</button>
+  <button id="paper">🤚</button>
+
+  <script>
+    let rock = document.getElementById('rock')
+    let scissors = document.getElementById('scissors')
+    let paper = document.getElementById('paper')
+
+    //this function makes computers desicion of rock-paper-scissors
+    function pickCompMove(){
+      const randomNum = Math.random();
+      let compMove = '';
+
+      if(randomNum >= 0 && randomNum <= 1/3){
+        compMove = 'rock'
+      } else if(randomNum >= 1/3 && randomNum <= 2/3){
+        compMove = 'scissors'
+      } else if(randomNum >= 2/3 && randomNum <= 1){
+        compMove = 'paper'
+      }
+
+      return compMove;
+      // alert(`You picked ${compMove}`)
+    };
+    
+    //this function chose which result you'll get in alarm
+    function result(compMove, userMove){
+      let result = '';
+
+      if(compMove === userMove){
+        result = 'Tie'
+      } else if (
+      (userMove === 'rock' && compMove === 'scissors') ||
+      (userMove === 'scissors' && compMove === 'paper') ||
+      (userMove === 'paper' && compMove === 'rock')){
+        result = 'You win'
+      }else{
+        result = 'You lose'
+      };
+      return result;
+    }
+
+    
+    rock.addEventListener("click", () =>{
+      let compMove = pickCompMove()
+      let theResult = result(compMove, 'rock')
+      alert(`You picked rock. Computer picked ${compMove}. ${theResult}`)
+    });
+
+
+    scissors.addEventListener("click", () =>{
+      let compMove = pickCompMove()
+      let theResult = result(compMove, 'scissors')
+      alert(`You picked scissors. Computer picked ${compMove}. ${theResult}`)
+    });
+
+    
+    paper.addEventListener("click", () =>{
+      let compMove = pickCompMove()
+      let theResult = result(compMove, 'paper')
+      alert(`You picked paper. Computer picked ${compMove}. ${theResult}`)
+    });
+
+  </script>
+</body>
+</html>

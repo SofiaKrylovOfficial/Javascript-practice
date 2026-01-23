@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    //7a, 7b
+    function greet(name){
+      
+      // console.log('how are you?');
+
+      // if(name === undefined){
+      //   console.log('Hi there');
+      // } else {
+      //   console.log(`Hello, ${name}`);
+      // }
+      name === undefined ? console.log('Hi there'):console.log(`Hello, ${name}`);
+    };
+
+    greet('Sofia');
+    greet('Simon');
+    greet();
+    console.log('converters')
+    function convertToFahrenheit(celsius){
+      return ((celsius * 9/5) + 32).toFixed(2);
+    }
+    console.log(convertToFahrenheit(25));
+    
+    function convertToCelsius(Fahrenheit){
+      return ((Fahrenheit - 32)* 5/9).toFixed(2);
+    }
+    console.log(convertToCelsius(86));
+
+    //7f
+    function convertToTemp(degrees,unit){
+      if(unit === 'C'||unit ==='c'||unit ==='celsius'){
+        const result = convertToFahrenheit(degrees)
+        return(result +'F')
+      }else if (unit === 'F'||unit ==='f'||unit ==='fahrenheit'){
+        const result = convertToCelsius(degrees)
+        return(result +'C')
+      }else {console.log(`You didn't chose`)}
+    }
+    console.log(convertToTemp(70,'f'))
+    //7g
+    console.log('')
+    function milesToKm (miles){
+      return (miles*1.609344).toFixed(2);
+    }
+    function kmToMiles(km){
+      return (km/1.609344).toFixed(2);
+    }
+    function kmToFt(km){
+      return (km*3281).toFixed(2)
+    }
+    function ftToKm(ft){
+      return (ft/3281).toFixed(2)
+    }
+    function milesToFt(miles){
+      return (miles*5280).toFixed(2)
+    }
+    function ftToMiles(ft){
+      return (ft/5280).toFixed(2)
+    }
+    
+    function convertLenght(lenght, from, to){
+
+      if (from === 'miles' && to === 'km'){
+        const result = milesToKm(lenght);
+        return(result +' km')}
+      
+      else if(from === 'km'&& to === 'miles'){
+        const result = kmToMiles(lenght);
+        return(result +' miles')}
+      
+      else if(from === 'km'&& to === 'ft'){
+        const result = kmToFt(lenght);
+        return(result +' feet')}
+      
+      else if(from === 'ft'&& to === 'km'){
+        const result = ftToKm(lenght);
+        return(result +' km')}
+
+      else if(from === 'miles'&& to === 'ft'){
+        const result = milesToFt(lenght);
+        return(result +' feet')}
+
+      else if(from === 'ft'&& to === 'miles'){
+        const result = ftToMiles(lenght);
+        return(result +' miles')
+      }else {return `invalid units: ${from} to ${to}`}
+    }
+    
+    console.log(convertLenght(5,'miles', 'km'))
+    console.log(convertLenght(5,'km', 'miles'))
+    console.log(convertLenght(50000,'ft', 'miles'))
+    console.log(convertLenght(5,'km', 'ft'))
+    console.log(convertLenght(5, 'lbs', 'km'))
+
+  </script>
+</body>
+</html>

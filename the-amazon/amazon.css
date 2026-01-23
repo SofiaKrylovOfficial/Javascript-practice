@@ -1,0 +1,31 @@
+html{
+  min-height: 100vh;
+  
+}
+body{
+  margin: 0;
+}
+.main-page{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+}
+.product-card{
+  min-height: 300px;
+  border:1px solid gray;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.prod-card-img{
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  margin-top: 10px;
+}
+.prod-card-title{
+  height: 40px;
+  margin: 10px;
+  font-size: 15px;
+  font-family: 'Roboto', Arial;
+}
