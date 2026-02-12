@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button>hello</button>
+  <script>
+    console.log(document.body.innerHTML)
+    document.body.innerHTML = '<button style="background:red;">morning</button>';
+    document.title = 0
+    console.log(document.body.title)
+    console.log(typeof document.body.title)
+    console.log(typeof document.body)
+    console.log(typeof document.body.innerHTML)
+
+    console.log(document.querySelector('button').innerHTML)
+    document.querySelector('button').innerHTML = 'hi'
+  </script>
+</body>
+</html>

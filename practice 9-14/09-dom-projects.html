@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM projects</title>
+</head>
+<body>
+  <div class="utube-sub">
+    <p id="utube-sub-p">Youtube Subsctibe button</p>
+    <button id="utube-sub-btn">Subscribe!</button>
+  </div>
+
+  <div class="r-p-s">
+    <p id="r-p-s">Rock Paper Scissors</p>
+    <a href="../practice 4-8/08-rock-paper-scissors.html" id="r-p-s-link">Click here</a>
+  </div>
+  <p id="amazon-shipping-calc">Amazon Shipping Calculator</p>
+  <p>Orders under $40 = +$10 shipping</p>
+  <p>Orders over $40 = FREE shipping</p>
+  <input type="text" id="amazon-input">
+  <button id="amazon-input-btn">Calculate</button>
+
+  <script>
+    const subBtn = document.getElementById('utube-sub-btn');
+    
+    subBtn.addEventListener('click', ()=> {
+      subBtn.textContent =
+      subBtn.textContent === 'Subscribe!' ? 'Subscribed' : 'Subscribe!'
+      subBtn.style.backgroundColor =
+      subBtn.style.backgroundColor === 'gray' ? 'red':'gray'
+    })
+  </script>
+</body>
+</html>

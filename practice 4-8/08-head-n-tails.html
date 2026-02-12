@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h3>Guess head or tails</h3>
+  <button id="head">head</button>
+  <button id="tails">tails</button>
+  <button id="reset">reset results</button>
+  
+  <script>
+    const head = document.getElementById('head');
+    const tails = document.getElementById('tails');
+    const reset = document.getElementById('reset');
+
+
+    // let compChoise = '';
+    let win = Number(localStorage.getItem("win")) || 0;
+    let lose = Number(localStorage.getItem("lose"))|| 0;
+
+    function playGame(){
+      return Math.random() < 0.5 ? 'head' : 'tails';
+    };
+    
+    function compareResults(playerChoise){
+      const compChoise = playGame();
+      if(compChoise === playerChoise){
+        win++;
+        result = 'win';
+      }else{
+        lose++;
+        result = 'lose';
+      }
+      console.log(`You ${result}. Computer chosed ${compChoise}. \nWins: ${win}, Loses: ${lose}`);
+      localStorage.setItem("win", win)
+      localStorage.setItem("lose", lose)
+    };
+
+    head.addEventListener("click", ()=>{
+      compareResults('head')
+    });
+    tails.addEventListener("click", ()=>{
+     compareResults('tails')
+    });
+    reset.addEventListener('click', ()=> {
+      win = 0;
+      lose = 0;
+      localStorage.setItem("win", win);
+      localStorage.setItem("lose", lose);
+      console.log('Results reset');
+    });
+
+    
+  </script>
+</body>
+</html>

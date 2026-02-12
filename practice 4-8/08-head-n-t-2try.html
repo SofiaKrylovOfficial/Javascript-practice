@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button id="head">head</button>
+  <button id="tails">tails</button>
+  <button id="reset">reset</button>
+  <button id="win-lose">Check how much wins and loses</button>
+
+  <script>
+    let wins = Number(localStorage.getItem('win'))|| 0;
+    let loses = Number(localStorage.getItem('lose'))||0;
+
+    function headTails(){
+      return Math.random() > 0.5 ? 'heads': 'tail'
+    }
+
+    function compare(maChoise){
+      const headsTail = headTails();
+      if(headsTail === maChoise){
+        wins++;
+        result = 'right'
+      }else{
+        loses++;
+        result = 'wrong'
+      }
+      console.log(`You guessed ${result}.\nWins: ${wins}. Loses: ${loses}`)
+      localStorage.setItem('win', wins)
+      localStorage.setItem('lose', loses)
+    }
+
+
+
+
+
+    document.getElementById('head').addEventListener('click', ()=>{
+      compare('heads')
+    });
+    document.getElementById('tails').addEventListener('click', ()=>{
+      compare('tail')
+    });
+    document.getElementById('reset').addEventListener('click', ()=>{
+      wins = 0;
+      loses = 0;
+      localStorage.setItem("win", wins)
+      localStorage.setItem("lose", loses)
+      console.log(`Results cleared. Wins: ${wins}. Loses: ${loses}`)
+    });
+
+
+    document.getElementById('win-lose').addEventListener('click', ()=> {
+      console.log(`Wins: ${wins}. Loses: ${loses}`)
+    })
+  </script>
+</body>
+</html>

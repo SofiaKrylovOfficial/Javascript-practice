@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+<!--          2l
+  <script>
+    // 2l
+    function F(celsius){
+      let calcResult = (celsius * 9/5) + 32
+      let text = `${celsius}°C is ${calcResult.toFixed(2)}°F`
+      return text
+    }
+    function C(fahreinheit){
+      let result = (fahreinheit - 32) * 5/9
+      let text = `${fahreinheit}°F is ${result.toFixed(2)}°C`
+      return text
+    }
+
+    console.log(F(30))
+    console.log(C(10))
+  </script>
+  -->
+
+<!--         5l 
+  <div class="buttons">
+    <button class="button" id="one">1</button>
+    <button class="button" id="two">2</button>
+    <button class="button" id="three">3</button>
+    <button class="button" id="plus">+</button>
+    <button class="button" id="equals">=</button>
+  </div>
+  <script>
+    let calculation = ''
+    function toConsole(){
+      console.log(calculation)
+    }
+    document.getElementById("one").addEventListener('click',()=>{calculation += '1';toConsole()})
+    document.getElementById("two").addEventListener('click',()=>{calculation += '2';toConsole()})
+    document.getElementById("three").addEventListener('click',()=>{calculation += '3';toConsole()})
+    document.getElementById("plus").addEventListener('click',()=>{calculation += '+';toConsole()})
+    document.getElementById("equals").addEventListener('click',()=>{calculation = eval(calculation); toConsole()})
+
+    // let buttonArray = []
+    
+    
+    // for(let i = 0; i < button.length; i++){
+    //   button[i].textContent += calculation
+    //   calculation += buttonArray
+    // }
+
+  </script>
+    -->
+
+
+
+  <!-- 6k -->
+   <button class="add"> add 1</button>
+   <button class="add">add 2</button>
+   <button class="add">add 3</button>
+
+   <button class="remove">remove 1</button>
+   <button class="remove">remove 2</button>
+   <button class="remove">remove 3</button>
+
+   <button id="check">check cart</button>
+   <button id="reset">reset cart</button>
+  <script>
+    let add = document.getElementsByClassName('add')
+    let remove = document.getElementsByClassName('remove')
+    let calculation = 0;
+
+    // for(let i = 0; i < add.length; i++){
+    //   if(add[i].textContent === 'add 1'){
+    //   calculation++;
+    //   }else if(add[i].textContent === 'add 2'){
+    //     calculation += 2;
+    //   }else if(add[i].textContent === 'add 3'){
+    //     calculation += 3;
+    //   }
+    // }
+    // for(let i = 0; i < remove.length; i++){
+    //   if(remove[i].textContent === 'remove 1'){
+    //     calculation--;
+    //   }else if(remove[i].textContent === 'remove 2'){
+    //     calculation -= 2;
+    //   }else if(remove[i].textContent === 'remove 3'){
+    //     calculation -= 3;
+    // }}
+    
+
+    
+  </script>
+  <!-- f -->
+</body>
+</html>

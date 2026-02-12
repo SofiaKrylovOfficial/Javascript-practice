@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .container{
+      display: flex;
+      justify-content: center;
+    }
+    .add{
+      margin-right:30px;
+      min-width: 120px;
+    }
+    
+    .second-btns{
+      display: block;
+      margin-right:50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <div class="second-btns">
+      <h3>Add items in the cart</h3>
+      <button onclick="
+
+      calculation = { 
+      caps: 0,
+      skirts: 0,
+      't-shirts': 0};
+      console.log(`
+      Cart: 
+      Caps:${calculation.caps}
+      Skirts:${calculation.skirts}
+      T-shirts:${calculation['t-shirts']}
+      `)
+      localStorage.setItem('calculation', JSON.stringify(calculation));
+
+      ">Clear cart</button>
+      <button onclick="calc()">Show cart</button>
+    </div>
+    <div class="add">
+      <h4>Add caps</h4>
+      <div class="btns">
+        <button onclick="calculation.caps++; calc()">+1</button>
+        <button onclick="calculation.caps+=2; calc()">+2</button>
+        <button onclick="calculation.caps+=3; calc()">+3</button>
+      </div>
+      <h4>Add skirts</h4>
+      <div class="btns">
+        <button onclick="calculation.skirts++; calc()">+1</button>
+        <button onclick="calculation.skirts+=2; calc()">+2</button>
+        <button onclick="calculation.skirts+=3; calc()">+3</button>
+      </div>
+      <h4>Add T-shirts</h4>
+      <div class="btns">
+        <button onclick="calculation['t-shirts']++; calc()">+1</button>
+        <button onclick="calculation['t-shirts']+=2; calc()">+2</button>
+        <button onclick="calculation['t-shirts']+=3; calc()">+3</button>
+      </div>
+    </div>
+    <div class="remove">
+      <h4>Remove caps</h4>
+      <div class="btns">
+        <button onclick="calculation.caps--; calc()">-1</button>
+        <button onclick="calculation.caps-=2; calc()">-2</button>
+        <button onclick="calculation.caps-=3; calc()">-3</button>
+      </div>
+      <h4>Remove skirts</h4>
+      <div class="btns">
+        <button onclick="calculation.skirts--; calc()">-1</button>
+        <button onclick="calculation.skirts-=2; calc()">-2</button>
+        <button onclick="calculation.skirts-=3; calc()">-3</button>
+      </div>
+      <h4>Remove T-shirts</h4>
+      <div class="btns">
+        <button onclick="calculation['t-shirts']--; calc()">-1</button>
+        <button onclick="calculation['t-shirts']-=2; calc()">-2</button>
+        <button onclick="calculation['t-shirts']-=3; calc()">-3</button>
+      </div>
+    </div>
+  </div>
+  
+  
+
+  <script>
+    let CART_MAX = 15
+    let calculation = JSON.parse(localStorage.getItem('calculation'))||{
+      caps: 0,
+      skirts: 0,
+      't-shirts': 0
+    }
+
+    function calc(){
+      // if(calculation.caps <= 0 || calculation.caps > CART_MAX || calculation.skirts <= 0 ||calculation.skirts > CART_MAX || calculation['t-shirts'] <= 0 || calculation['t-shirts'] > CART_MAX){
+      //   console.log(`There's no item to remove.
+      //   Cart:
+      // Caps: ${calculation.caps}
+      // Skirts: ${calculation.skirts}
+      // T-shirts: ${calculation['t-shirts']}`)
+
+      // }else {
+      console.log(
+      `Cart:
+      Caps: ${calculation.caps}
+      Skirts: ${calculation.skirts}
+      T-shirts: ${calculation['t-shirts']}`);}
+      localStorage.setItem('calculation', JSON.stringify(calculation))
+    // }
+    
+  
+  </script>
+</body>
+</html>

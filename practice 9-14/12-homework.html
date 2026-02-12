@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App</title>
+</head>
+<body>
+  <button class="js-change-text start-btn">start</button>
+  <button class="add-to-cart-btn">Add to cart</button>
+  <button class="js-change-text">finish</button>
+  <script>
+    // 12a
+
+    let add = (name)=>{
+      console.log('hellow '+ name)
+    }
+
+    add('Sofia')
+
+    add = function (fun){
+      console.log(fun)
+      console.log(fun)
+    }
+
+    add('12b')
+    runTwice = (fun)=>{
+      console.log(fun)
+      console.log(fun)
+    }
+
+    runTwice('run')
+
+    let buttons = document.querySelectorAll('.js-change-text')
+    
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+      button.textContent = 'Loading...';
+    });
+  });
+
+  let start = document.querySelector('.start-btn');
+  start.addEventListener('click', ()=> {
+    setTimeout(() => {
+      start.textContent = 'Finished!'
+    }, 1000); 
+  })
+  
+// 12е, 12f
+  let addToCart = document.querySelector('.add-to-cart-btn');
+    let timeoutKey; // таймер для удаления элемента
+
+    addToCart.addEventListener('click', () => {
+    
+      const newP = document.createElement('p');
+      newP.textContent = 'added';
+      // newP.classList.add('added-message');
+      document.body.appendChild(newP);
+
+      clearTimeout(timeoutKey);
+
+      timeoutKey = setTimeout(() => {
+        // newP.classList.add('hide'); 
+        setTimeout(() => newP.remove(), 500); 
+      }, 1000);
+    });
+
+
+    // 12g
+    
+      setInterval(function(){
+        if(document.title === 'App'){
+          document.title = '(2) New message'
+        }else{
+          document.title = 'App'
+        }
+      },1000);
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    // const nums = [10,20,30]
+    // nums[nums.length-1] = 99
+    // console.log(nums)
+
+    // function getLastValue(array){
+    //   return array[array.length - 1]
+    // }
+
+    // console.log(getLastValue(['hello', 'my', 'd', 5]))
+
+
+    // function arraySwap(array){
+    //   let firstIndex = array[0]
+    //   let lastIndex = array.length-1
+      
+    //   array[0] = array[lastIndex];
+    //   array[lastIndex] = firstIndex
+    //   return array
+    // }
+    // console.log(arraySwap(['hi', 'bye', `i'm here`,'moi']))
+
+    // for(let i = 0; i <= 10; i += 2){
+    //   console.log(i)
+    // }
+    
+    // for(let i = 5; i >= 0; i--){
+    //   console.log(i)
+    // }
+
+  //   let j = 0;
+  //   while(j < 10){
+  //     j+=2;
+  //     console.log(j)
+  //   }
+
+  //   let k = 5;
+
+  //   while (k > 0){
+  //     console.log(k)
+  //     k--;
+  //   }
+
+
+
+  //   let array1 = [1,2,3,4];
+  //   let array2 = []
+  //   for(let i = 0; i < array1.length; i++){
+  //   array2.push(array1[i]+1)
+  // }
+  // console.log(array2)
+
+  // function addOne(array){
+  //   let array2 = [];
+    
+  //   for(let i = 0; i < array.length; i++){
+  //     array2.push(array[i] + 1)
+  //   }
+  //   return array2
+  // }
+
+  // console.log(addOne([1,9,11]))
+    
+
+
+
+  // function addOne2(array){
+  //   let array2 = []
+  //   for(let i = 0; i < array.length; i++){
+  //     array2.push(array[i] + 1)
+  //   }
+  //   return array2
+  // }
+  // console.log(addOne2([1,2,3,4,99]))
+
+// 11i
+
+  // function addNum(array, num){
+  //   let array2 = [];
+  //   for(let i = 0; i < array.length; i++){
+  //     array2.push(array[i] + num)
+  //   }
+  //   return array2
+  // }
+  // console.log(addNum([10, 12, 14, 16, 18],2))
+
+
+    // function addArrays(array1,array2){
+    //   let arrayTogether = [];
+    //   let i = 0;
+
+    //   while(i < array1.length && i < array2.length){
+    //     arrayTogether.push(array1[i] + array2[i])
+    //     i++
+    //   }
+    //   return arrayTogether
+    // }
+    // console.log(addArrays([1,2,3],[3,2,1]))
+
+    // // 
+    // function countHowMPosNum(array){
+    //   let nums = 0;
+    //   for(let i = 0; i < array.length; i++){
+    //     if(array[i] > 0){
+    //       nums++
+    //     }
+    //   }
+    //   return nums
+    // }
+    // console.log(countHowMPosNum([1 ,-9, 9, 60]))
+    // // 11l
+    // function minMax(nums){
+    //   if (nums.length === 0) return null;
+
+    //   let result ={
+    //     min: nums[0],
+    //     max: nums[0]
+    //   };
+      
+    //   for(let i = 0; i < nums.length; i++){
+    //     const value = nums[i]
+      
+      
+    //   if (value < result.min){
+    //     result.min = value
+    //   } else if (value > result.max){
+    //     result.max = value}}
+    //     return result
+    //   }
+
+    // console.log(minMax([1,2,3]))
+    // console.log(minMax([]))
+
+
+    // // function countWords(array){
+    // //   let fruits = {
+    // //     apple: 0,
+    // //     grape: 0
+    // //   }
+      
+    // //   for(let i = 0; i < array.length; i++){
+    // //     if(array[i] === 'apple'){
+    // //       fruits.apple++
+    // //     } else if(array[i] === 'grape'){
+    // //       fruits.grape++
+    // //     }
+    // //   }
+    // //   return fruits
+    // // }
+    // // console.log(countWords(['apple', 'apple','grape','apple', 'apple']))
+
+    // function countWords(words){
+    //   let fruits = {}
+    //   for(let i = 0; i < words.length; i++){
+    //     const quantity = words[i]
+    //     fruits[quantity] ? fruits[quantity]++ : fruits[quantity] = 1
+    //   }
+      
+    //   return fruits
+    // }
+    // console.log(countWords(['apple', 'apple','grape','apple', 'apple','banana'])) 
+
+
+    // 11o
+
+    // function isSearch(array){
+    //   let founded = false
+    //     for(let i = 0; i < array.length; i++){
+    //     if(array[i] === 'search'|| array[i] === 'Search'){
+    //     console.log(`index number: `+ i)
+    //     return
+    //   }
+    //   }
+    //   if(!found) {
+    //     console.log(-1)
+    //   }
+    //   }
+    // isSearch(['how', 'is','possible','to','search',])
+
+    function isSearch(array){
+        for(let i = 0; i < array.length; i++){
+        if(array[i] === 'search'|| array[i] === 'Search'){
+        console.log(`index number: `+ i)
+        break
+        return
+      
+      }else {
+        console.log(-1)
+      }
+      }
+    }
+      
+    
+    isSearch(['how', 'is','possible','to','search',])
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let calculation = 0;
+    const maxInCart = 15
+    calculation = Number(localStorage.getItem("calculation")) || 0;
+    function toConsole(){
+      
+      if(calculation <= 0){
+        calculation = 0
+        console.log(`Cart is empty. ${calculation} items in cart`)
+      }else if(calculation > maxInCart){
+        calculation = maxInCart;
+        console.log(`Cart is full, there is ${calculation} items`)
+      }else{
+        console.log(`There's ${calculation} items in the cart`)
+      }
+      localStorage.setItem("calculation", calculation)
+    }
+    
+    function toClearCart(){
+      calculation = 0;
+      localStorage.setItem("calculation", calculation);
+      console.log(`Cart is cleared. There is ${calculation} items in cart`)
+    }
+  </script>
+  <h3>Add to cart</h3>
+  <button onclick="calculation+=1;toConsole()">+1</button>
+  <button onclick="calculation = calculation + 2;toConsole()">+2</button>
+  <button onclick="calculation+=3;toConsole()">+3</button>
+
+  <button onclick="calculation--;toConsole()">-1</button>
+  <button onclick="calculation-=2;toConsole()">-2</button>
+  <button onclick="calculation-=3;toConsole()">-3</button>
+
+  <button onclick="toClearCart()">Clear cart</button>
+  <button onclick="toConsole()">Show cart</button>
+</body>
+</html>

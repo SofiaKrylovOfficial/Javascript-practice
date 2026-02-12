@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    
+    let officeItems = ["stapler", "monitor", "computer", "desk", "lamp", "computer", "lamp", "stapler", "computer",  "computer"]
+
+    // function howMuchComp(){
+      
+    //   let compQuantity = 0
+    //   for(let i = 0; i < officeItems.length; i++){
+    //     if(officeItems[i].toLowerCase() === 'computer'){
+    //       compQuantity++;
+          
+    //     }
+    //   }console.log(`there is ${compQuantity} items called computer`)
+    // }
+    // howMuchComp()
+  
+  function howMuchQuan(item){
+      let counting = {};
+      for(let i = 0; i < officeItems.length; i++){
+        let item = officeItems[i].toLowerCase()
+        counting[item] ? counting[item]++ : counting[item] = 1;
+      }
+      return counting;
+    }
+    howMuchQuan(officeItems)
+
+
+    for(let i = 1; i <= 10; i++){
+      if(i === 3){
+        continue;
+      }
+      if(i === 8){
+        break;
+      }
+    }
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <p>rock paper scissors</p>
+  <button id="btn1">rock</button>
+  <button id="btn2">paper</button>
+  <button id="btn3">scissors</button>
+      <p id="scoreP"></p>
+      <p id="meVScomp"></p>
+
+  <button id="reset-btn">reset score</button>
+  <script>
+    let rock = document.getElementById('btn1');
+    let paper = document.getElementById('btn2');
+    let scissors = document.getElementById('btn3');
+    let reset = document.getElementById('reset-btn');
+    let scoreP = document.querySelector('#scoreP');
+    let meVScomp = document.querySelector('#meVScomp');
+    let result;
+    
+    let score = JSON.parse(localStorage.getItem('score')) ||{
+      wins: 0,
+      losses: 0,
+      ties: 0
+    }
+    function computerMoves(){
+      let random = Math.random()
+    if(random > 0 && random <= 1/3){
+      result = 'rock'
+    } else if(random > 1/3 && random <= 2/3){
+      result = 'paper'
+    } else {
+      result = 'scissors'
+    }return result};
+    
+    function compareResults(myMove){
+
+      let compMove = computerMoves()
+      meVScomp.innerHTML = `You: ${myMove} <br> 
+      Computer: ${compMove}`;
+
+      if (myMove === compMove){
+        score.ties++;
+        changeScore();
+        // console.log(`Wins:${score.wins}, losses:${score.losses}, Ties:${score.ties}`)
+      } else if (myMove === 'rock'&& compMove === 'scissors'|| myMove === 'scissors'&& compMove === 'paper' || myMove === 'paper'&& compMove === 'rock'){
+        score.wins++;
+        changeScore();
+        // console.log(`Wins:${score.wins}, losses:${score.losses}, Ties:${score.ties}`)
+      }else{
+        score.losses++;
+        changeScore();
+        // console.log(`Wins:${score.wins}, losses:${score.losses}, Ties:${score.ties}`)
+      }
+      localStorage.setItem('score',JSON.stringify(score))
+    }
+    
+    changeScore();
+
+    rock.addEventListener('click', ()=>{
+      compareResults('rock')
+    })
+    paper.addEventListener('click', ()=>{
+      compareResults('paper')
+    })
+    scissors.addEventListener('click', ()=>{
+      compareResults('scissors')
+    })
+
+    function changeScore(){
+      // meVScomp.textContent = ''
+      scoreP.textContent = `Wins: ${score.wins}, losses: ${score.losses}, Ties: ${score.ties}`
+  }
+
+    reset.addEventListener('click', ()=>{
+    score = { wins: 0, losses: 0, ties: 0 };
+    scoreP.textContent = `Wins: ${score.wins}, losses: ${score.losses}, Ties: ${score.ties}`
+    localStorage.removeItem('score');
+    meVScomp.textContent = '';
+    // console.log('Score reset');
+    })
+  </script>
+</body>
+</html>

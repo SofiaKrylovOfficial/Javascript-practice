@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <p>ToDo list</p>
+  <input type="text" id="toDo-input" placeholder="Anything toDo?">
+  <button id="toDo-add">Add</button>
+  <button onclick="console.log(toDoArray)">check list</button>
+  <!-- <button id="toDo-remove">Remove</button> -->
+  <div id="toDo-List"></div>
+  
+  <script>
+    let input = document.getElementById('toDo-input');
+    let addToDo = document.getElementById('toDo-add');
+    // let removeToDo = document.getElementById('toDo-remove')
+
+
+    let list = document.getElementById('toDo-List');
+    let toDoArray = [];
+    // JSON.parse(localStorage.getItem('toDo')) ||
+
+    // function save(){
+    //   localStorage.setItem('toDo',JSON.stringify(toDoArray))
+    // }
+    
+    
+
+    function addToDoFun(){
+
+      let newToDo = input.value;
+      if(newToDo === ''){return}
+
+      let item = document.createElement('div')
+      let newP = document.createElement('p');
+      let removeBtn = document.createElement('button');
+
+      newP.textContent = newToDo;
+      removeBtn.textContent = 'Remove';
+
+      item.style.display = 'flex';
+      item.style.alignItems = 'center';
+      removeBtn.style.marginLeft = '20px';
+      removeBtn.style.height = '20px';
+
+      removeBtn.addEventListener('click', ()=>{
+        item.remove();
+        toDoArray.splice(removeIndex, 1);
+        // save();
+      })
+
+      item.appendChild(newP);
+      item.appendChild(removeBtn);
+      list.appendChild(item);
+
+      toDoArray.push(newToDo);
+      let removeIndex = toDoArray.length - 1;
+      input.value = '';
+      
+     console.log(toDoArray)
+    //  save()
+    }
+    
+
+
+    addToDo.addEventListener('click', addToDoFun)
+    // removeToDo.addEventListener('click', removeToDoFun)
+
+  </script>
+</body>
+</html>
